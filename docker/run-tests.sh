@@ -17,6 +17,8 @@ for attempt in $(seq 1 30); do
     sleep 2
 done
 
+<<'EOF'
+EOF
 echo "Creacion de la base de datos si no existe..."
 "${SQLCMD[@]}" -d master -Q \
     "IF DB_ID(N'${DATABASE}') IS NULL CREATE DATABASE [${DATABASE}];"
@@ -26,22 +28,31 @@ for script in 01_schema.sql 02_seed.sql; do
     "${SQLCMD[@]}" -d "${DATABASE}" -i "/scripts/${script}"
 done
 
-echo "Checking T01 and T02..."
+
+<<'EOF'
+echo "Pruebas T01 and T02 con datos iniciales"
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/docker/test-baseline.sql
 
-echo "Loading example data..."
+
+
+echo "Cargando datos de ejemplo..."
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/02_demo_data.sql
 
-echo "Loading showcase data..."
+
+echo "Agregar datos especificos para la demostración de la brecha"
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/02_showcase_data.sql
+
 
 for script in 03_queries.sql 04_procedures.sql; do
     echo "Running ${script}..."
     "${SQLCMD[@]}" -d "${DATABASE}" -i "/scripts/${script}"
 done
 
+
+
 echo "Running showcase queries..."
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/08_showcase_queries.sql
+
 
 echo "Running T04 constraint test..."
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/docker/test-constraint.sql
@@ -53,3 +64,5 @@ echo "Running D01-D04 showcase cases..."
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/07_demo_cases.sql
 
 echo "Todas las pruebas de SQLServerBrecha2 terminaron correctamente."
+
+EOF

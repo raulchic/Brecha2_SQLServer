@@ -114,7 +114,7 @@ BEGIN TRY
 
     COMMIT TRANSACTION;
 
-    PRINT 'Datos SHOWCASE listos: 5 clientes, 6 productos y 3 pedidos historicos.';
+    PRINT 'Datos listos: 5 clientes, 6 productos y 3 pedidos historicos.';
 END TRY
 BEGIN CATCH
     IF XACT_STATE() <> 0

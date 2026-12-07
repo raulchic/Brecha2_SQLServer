@@ -27,6 +27,16 @@ services:
     depends_on:
       sqlserver:
         condition: service_healthy
+  cleardb:
+    image: mcr.microsoft.com/mssql-tools
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - .:/scripts:ro
+    entrypoint: ["/bin/bash", "/scripts/docker/run-deletedb.sh"]
+    depends_on:
+      sqlserver:
+        condition: service_healthy
 
 volumes:
   sqlserver_data:

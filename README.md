@@ -39,6 +39,7 @@ Copy-Item .env.example .env
 # Edita .env y reemplaza MSSQL_SA_PASSWORD con una contraseña fuerte y única.
 docker compose up -d sqlserver
 docker compose run --rm tests
+docker compose run --rm cleardb
 ```
 
 El ejecutor crea `SQLServerBrecha2Lab` si no existe, aplica los scripts en orden, valida T01 y T02 antes de cargar los datos y luego ejecuta T03–T08 y D01–D04. `02_demo_data.sql` agrega 500 clientes, 200 productos, 5000 pedidos y 15000 detalles para consultas y rendimiento. `02_showcase_data.sql` agrega cinco clientes, seis productos y tres pedidos con totales conocidos; ambos scripts se pueden volver a ejecutar sin duplicar esos registros. `08_showcase_queries.sql` muestra resultados cortos y `07_demo_cases.sql` imprime una tabla con resultado esperado y real. T09 (plan de rendimiento con volumen representativo) sigue requiriendo revisión manual del DBA. Un error de SQL hace que la corrida termine con código distinto de cero. Para revisar el estado del servidor usa `docker compose ps`; para detenerlo, `docker compose down`. Los datos permanecen en el volumen al detener los contenedores. Para borrar también la base de datos del laboratorio, usa `docker compose down -v` (elimina permanentemente el volumen).
