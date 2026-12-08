@@ -1,6 +1,6 @@
 SET NOCOUNT ON;
 
--- Resultado 1: tres pedidos historicos con totales faciles de explicar.
+-- Resultado 1: tres pedidos historicos con totales.
 SELECT
     o.[OrderId],
     c.[FullName] AS [Cliente],
@@ -52,7 +52,7 @@ WHERE c.[Email] LIKE N'showcase.%@example.test'
   AND o.[CreatedAt] < '2025-01-18T00:00:00.000'
 ORDER BY o.[CreatedAt], p.[SKU];
 
--- Resultado 4: catalogo pequeno; SHOW-002 ilustra un producto agotado.
+-- Resultado 4: SHOW-002 Producto agotado.
 SELECT [SKU], [ProductName], [UnitPrice], [StockQuantity]
 FROM [sqlserverbrecha2].[Product]
 WHERE [SKU] LIKE N'SHOW-%'

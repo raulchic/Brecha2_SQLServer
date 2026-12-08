@@ -29,7 +29,7 @@ for script in 01_schema.sql 02_seed.sql; do
 done
 
 
-<<'EOF'
+
 echo "Pruebas T01 and T02 con datos iniciales"
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/docker/test-baseline.sql
 
@@ -42,7 +42,7 @@ echo "Cargando datos de ejemplo..."
 echo "Agregar datos especificos para la demostración de la brecha"
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/02_showcase_data.sql
 
-
+    
 for script in 03_queries.sql 04_procedures.sql; do
     echo "Running ${script}..."
     "${SQLCMD[@]}" -d "${DATABASE}" -i "/scripts/${script}"
@@ -64,5 +64,5 @@ echo "Running D01-D04 showcase cases..."
 "${SQLCMD[@]}" -d "${DATABASE}" -i /scripts/07_demo_cases.sql
 
 echo "Todas las pruebas de SQLServerBrecha2 terminaron correctamente."
-
+<<'EOF'
 EOF
